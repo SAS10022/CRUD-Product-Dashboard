@@ -15,7 +15,9 @@ function ProductForm({ initialData, submitText, onSubmit, onCancel, categories =
 
     const newErrors = {};
     if (!title.trim()) newErrors.title = "Enter a product title.";
-    if (!price || Number(price) <= 0) newErrors.price = "Enter a price greater than zero.";
+    if (!price.trim() || !Number.isFinite(Number(price)) || Number(price) <= 0) {
+    newErrors.price = "Enter a valid price greater than zero.";
+    }
     if (!category) newErrors.category = "Choose a category.";
     if (!description.trim()) newErrors.description = "Enter a description.";
     if (!image.trim()) newErrors.image = "Enter an image URL.";

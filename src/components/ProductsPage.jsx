@@ -27,10 +27,21 @@ function ProductsPage() {
     }
   }
 
-  useEffect(() => {
-    loadProducts();
-    productsApi.categories().then(setCategories).catch(() => {});
-  }, []);
+useEffect(() => {
+  loadProducts();
+
+  async function loadCategories() {
+    try {
+      const categoryList = await productsApi.categories();
+      setCategories(categoryList || []);
+    } catch (requestError) {
+      console.error("Could not load categories:", requestError);
+      setCategories([]);
+    }
+  }
+
+  loadCategories();
+}, []);
 
   async function addProduct(product) {
     const savedProduct = await productsApi.create(product);

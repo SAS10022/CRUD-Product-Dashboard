@@ -6,6 +6,7 @@ import ProductForm from "./ProductForm";
 function ProductCard({ product, onUpdate, onDelete, categories }) {
   const [modalType, setModalType] = useState("");
   const [deleteError, setDeleteError] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
   function closeModal() {
     setModalType("");
@@ -18,12 +19,16 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
   }
 
   async function handleDelete() {
-    try {
-      await onDelete(product.id);
-    } catch (err) {
-      setDeleteError(err.message);
-    }
+  setDeleting(true);
+  setDeleteError("");
+
+  try {
+    await onDelete(product.id);
+  } catch (err) {
+    setDeleteError(err.message || "Could not delete the product.");
+    setDeleting(false);
   }
+}
 
   return (
     <>
@@ -67,7 +72,9 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
           {deleteError && <p className="form-error">{deleteError}</p>}
           <div className="actions">
             <button className="btn" onClick={closeModal}>Cancel</button>
-            <button className="btn btn-danger" onClick={handleDelete}>Delete</button>
+            <button className="btn btn-danger" onClick={handleDelete} disabled={deleting}>
+               {deleting ? "Deleting..." : "Delete"}
+            </button>
           </div>
         </Modal>
       )}
