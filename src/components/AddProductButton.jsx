@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Modal from "./Modal";
-import ProductForm from "./ProductForm";
+import Modal from "./reusable/Modal";
+import ProductForm from "./product/ProductForm";
 
 function AddProductButton({ onCreate, categories }) {
   const [isOpen, setIsOpen] = useState(false);

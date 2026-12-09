@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CategorySelect from "./CategorySelect";
+import CategorySelect from "../reusable/CategorySelect";
 
 function ProductForm({
   initialData,

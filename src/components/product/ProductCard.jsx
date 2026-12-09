@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Modal from "./Modal";
+import Modal from "../reusable/Modal";
 import ProductDetails from "./ProductDetails";
 import ProductForm from "./ProductForm";
 
@@ -60,10 +60,7 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
           <button className="btn" onClick={handleEdit}>
             Edit
           </button>
-          <button
-            className="btn btn-danger-ghost"
-            onClick={handleAskToDelete}
-          >
+          <button className="btn btn-danger-ghost" onClick={handleAskToDelete}>
             Delete
           </button>
         </div>

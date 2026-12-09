@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { productsApi } from "../api/productsApi";
-import CategorySelect from "./CategorySelect";
-import AddProductButton from "./AddProductButton";
+import { productsApi } from "../../api/productsApi";
+import CategorySelect from "../reusable/CategorySelect";
+import AddProductButton from "../AddProductButton";
 import ProductList from "./ProductList";
 import ProductCard from "./ProductCard";
 
@@ -46,16 +46,22 @@ function ProductsPage() {
   async function addProduct(product) {
     const savedProduct = await productsApi.create(product);
 
-    const newProduct = { ...product, id: savedProduct?.id || Date.now() };
+    const newProduct = {
+      ...product,
+      ...(savedProduct || {}),
+      id: savedProduct?.id || Date.now(),
+    };
     setProducts((currentProducts) => [newProduct, ...currentProducts]);
   }
 
   async function editProduct(id, changes) {
-    await productsApi.update(id, changes);
+    const updatedProduct = await productsApi.update(id, changes);
 
     setProducts((currentProducts) =>
       currentProducts.map((product) =>
-        product.id === id ? { ...product, ...changes } : product,
+        String(product.id) === String(id)
+          ? { ...product, ...changes, ...(updatedProduct || {}) }
+          : product,
       ),
     );
   }
@@ -63,7 +69,7 @@ function ProductsPage() {
   async function deleteProduct(id) {
     await productsApi.remove(id);
     setProducts((currentProducts) =>
-      currentProducts.filter((product) => product.id !== id),
+      currentProducts.filter((product) => String(product.id) !== String(id)),
     );
   }
 
