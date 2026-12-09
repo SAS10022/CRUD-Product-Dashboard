@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export default function Modal({ title, onClose, children }) {
+function Modal({ title, onClose, children }) {
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === "Escape") {
@@ -33,3 +33,5 @@ export default function Modal({ title, onClose, children }) {
     </div>
   );
 }
+
+export default Modal;

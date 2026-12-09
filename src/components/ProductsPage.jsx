@@ -10,18 +10,18 @@ function ProductsPage() {
   const [searchText, setSearchText] = useState("");
   const [category, setCategory] = useState("all");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [categories, setCategories] = useState([]);
 
   async function loadProducts() {
     setLoading(true);
-    setError("");
+    setErrorMessage("");
 
     try {
       const productList = await productsApi.list();
       setProducts(productList);
-    } catch (requestError) {
-      setError(requestError.message);
+    } catch (error) {
+      setErrorMessage(error.message);
     } finally {
       setLoading(false);
     }
@@ -34,8 +34,8 @@ function ProductsPage() {
       try {
         const categoryList = await productsApi.categories();
         setCategories(categoryList || []);
-      } catch (requestError) {
-        console.error("Could not load categories:", requestError);
+      } catch (error) {
+        console.error("Could not load categories:", error);
         setCategories([]);
       }
     }
@@ -101,7 +101,7 @@ function ProductsPage() {
 
       <ProductList
         loading={loading}
-        error={error}
+        error={errorMessage}
         onRetry={loadProducts}
         isEmpty={filteredProducts.length === 0}
       >

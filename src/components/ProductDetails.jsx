@@ -4,15 +4,15 @@ import { productsApi } from "../api/productsApi";
 function ProductDetails({ product }) {
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     async function loadDetails() {
       try {
         const latestProduct = await productsApi.get(product.id);
         setDetails(latestProduct);
-      } catch (requestError) {
-        setError(requestError.message);
+      } catch (error) {
+        setErrorMessage(error.message);
       } finally {
         setLoading(false);
       }
@@ -23,8 +23,8 @@ function ProductDetails({ product }) {
 
   return loading && !details ? (
     <p>Loading product details...</p>
-  ) : error && !details ? (
-    <p className="form-error">Could not load details: {error}</p>
+  ) : errorMessage && !details ? (
+    <p className="form-error">Could not load details: {errorMessage}</p>
   ) : (
     <div className="details">
       <div className="card-img details-img">
@@ -41,8 +41,8 @@ function ProductDetails({ product }) {
           </p>
         )}
         {loading && <p className="muted">Loading details...</p>}
-        {error && (
-          <p className="form-error">Could not refresh details: {error}</p>
+        {errorMessage && (
+          <p className="form-error">Could not refresh details: {errorMessage}</p>
         )}
       </div>
     </div>
