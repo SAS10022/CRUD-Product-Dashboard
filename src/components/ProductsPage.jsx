@@ -27,21 +27,21 @@ function ProductsPage() {
     }
   }
 
-useEffect(() => {
-  loadProducts();
+  useEffect(() => {
+    loadProducts();
 
-  async function loadCategories() {
-    try {
-      const categoryList = await productsApi.categories();
-      setCategories(categoryList || []);
-    } catch (requestError) {
-      console.error("Could not load categories:", requestError);
-      setCategories([]);
+    async function loadCategories() {
+      try {
+        const categoryList = await productsApi.categories();
+        setCategories(categoryList || []);
+      } catch (requestError) {
+        console.error("Could not load categories:", requestError);
+        setCategories([]);
+      }
     }
-  }
 
-  loadCategories();
-}, []);
+    loadCategories();
+  }, []);
 
   async function addProduct(product) {
     const savedProduct = await productsApi.create(product);
@@ -53,14 +53,18 @@ useEffect(() => {
   async function editProduct(id, changes) {
     await productsApi.update(id, changes);
 
-    setProducts((currentProducts) => currentProducts.map((product) =>
-      product.id === id ? { ...product, ...changes } : product
-    ));
+    setProducts((currentProducts) =>
+      currentProducts.map((product) =>
+        product.id === id ? { ...product, ...changes } : product,
+      ),
+    );
   }
 
   async function deleteProduct(id) {
     await productsApi.remove(id);
-    setProducts((currentProducts) => currentProducts.filter((product) => product.id !== id));
+    setProducts((currentProducts) =>
+      currentProducts.filter((product) => product.id !== id),
+    );
   }
 
   const filteredProducts = products.filter((product) => {
@@ -73,7 +77,9 @@ useEffect(() => {
 
   return (
     <main className="page">
-      <header className="page-head"><h1>Products</h1></header>
+      <header className="page-head">
+        <h1>Products</h1>
+      </header>
 
       <div className="toolbar">
         <input

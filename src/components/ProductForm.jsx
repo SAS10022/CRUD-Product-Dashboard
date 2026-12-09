@@ -1,11 +1,21 @@
 import { useState } from "react";
 import CategorySelect from "./CategorySelect";
 
-function ProductForm({ initialData, submitText, onSubmit, onCancel, categories = [] }) {
+function ProductForm({
+  initialData,
+  submitText,
+  onSubmit,
+  onCancel,
+  categories = [],
+}) {
   const [title, setTitle] = useState(initialData?.title || "");
-  const [price, setPrice] = useState(initialData ? String(initialData.price) : "");
+  const [price, setPrice] = useState(
+    initialData ? String(initialData.price) : "",
+  );
   const [category, setCategory] = useState(initialData?.category || "");
-  const [description, setDescription] = useState(initialData?.description || "");
+  const [description, setDescription] = useState(
+    initialData?.description || "",
+  );
   const [image, setImage] = useState(initialData?.image || "");
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -15,8 +25,12 @@ function ProductForm({ initialData, submitText, onSubmit, onCancel, categories =
 
     const newErrors = {};
     if (!title.trim()) newErrors.title = "Enter a product title.";
-    if (!price.trim() || !Number.isFinite(Number(price)) || Number(price) <= 0) {
-    newErrors.price = "Enter a valid price greater than zero.";
+    if (
+      !price.trim() ||
+      !Number.isFinite(Number(price)) ||
+      Number(price) <= 0
+    ) {
+      newErrors.price = "Enter a valid price greater than zero.";
     }
     if (!category) newErrors.category = "Choose a category.";
     if (!description.trim()) newErrors.description = "Enter a description.";
@@ -53,7 +67,10 @@ function ProductForm({ initialData, submitText, onSubmit, onCancel, categories =
     <form className="form" onSubmit={handleSubmit}>
       <label className="field">
         <span>Title</span>
-        <input value={title} onChange={(event) => setTitle(event.target.value)} />
+        <input
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+        />
         {errors.title && <small>{errors.title}</small>}
       </label>
 
@@ -87,20 +104,33 @@ function ProductForm({ initialData, submitText, onSubmit, onCancel, categories =
 
       <label className="field">
         <span>Image URL</span>
-        <input type="url" value={image} onChange={(event) => setImage(event.target.value)} />
+        <input
+          type="url"
+          value={image}
+          onChange={(event) => setImage(event.target.value)}
+        />
         {errors.image && <small>{errors.image}</small>}
       </label>
 
       <label className="field">
         <span>Description</span>
-        <textarea rows={4} value={description} onChange={(event) => setDescription(event.target.value)} />
+        <textarea
+          rows={4}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
         {errors.description && <small>{errors.description}</small>}
       </label>
 
       {errors.submit && <p className="form-error">{errors.submit}</p>}
 
       <div className="actions">
-        <button type="button" className="btn" onClick={onCancel} disabled={saving}>
+        <button
+          type="button"
+          className="btn"
+          onClick={onCancel}
+          disabled={saving}
+        >
           Cancel
         </button>
         <button type="submit" className="btn btn-primary" disabled={saving}>

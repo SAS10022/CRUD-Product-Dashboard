@@ -13,22 +13,34 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
     setDeleteError("");
   }
 
+  function handleView() {
+    setModalType("view");
+  }
+
+  function handleEdit() {
+    setModalType("edit");
+  }
+
+  function handleAskToDelete() {
+    setModalType("delete");
+  }
+
   async function handleUpdate(formData) {
     await onUpdate(product.id, formData);
     closeModal();
   }
 
   async function handleDelete() {
-  setDeleting(true);
-  setDeleteError("");
+    setDeleting(true);
+    setDeleteError("");
 
-  try {
-    await onDelete(product.id);
-  } catch (err) {
-    setDeleteError(err.message || "Could not delete the product.");
-    setDeleting(false);
+    try {
+      await onDelete(product.id);
+    } catch (error) {
+      setDeleteError(error.message || "Could not delete the product.");
+      setDeleting(false);
+    }
   }
-}
 
   return (
     <>
@@ -42,9 +54,18 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
           <p className="price">${Number(product.price).toFixed(2)}</p>
         </div>
         <div className="card-actions">
-          <button className="btn" onClick={() => setModalType("view")}>View</button>
-          <button className="btn" onClick={() => setModalType("edit")}>Edit</button>
-          <button className="btn btn-danger-ghost" onClick={() => setModalType("delete")}>Delete</button>
+          <button className="btn" onClick={handleView}>
+            View
+          </button>
+          <button className="btn" onClick={handleEdit}>
+            Edit
+          </button>
+          <button
+            className="btn btn-danger-ghost"
+            onClick={handleAskToDelete}
+          >
+            Delete
+          </button>
         </div>
       </article>
 
@@ -71,9 +92,15 @@ function ProductCard({ product, onUpdate, onDelete, categories }) {
           <p>Are you sure you want to delete “{product.title}”?</p>
           {deleteError && <p className="form-error">{deleteError}</p>}
           <div className="actions">
-            <button className="btn" onClick={closeModal}>Cancel</button>
-            <button className="btn btn-danger" onClick={handleDelete} disabled={deleting}>
-               {deleting ? "Deleting..." : "Delete"}
+            <button className="btn" onClick={closeModal}>
+              Cancel
+            </button>
+            <button
+              className="btn btn-danger"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? "Deleting..." : "Delete"}
             </button>
           </div>
         </Modal>

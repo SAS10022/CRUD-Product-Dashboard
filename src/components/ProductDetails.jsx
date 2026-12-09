@@ -21,8 +21,11 @@ function ProductDetails({ product }) {
     loadDetails();
   }, [product.id]);
 
-  return (
-    loading && !details ? <p>Loading product details...</p> : error && !details ? <p className="form-error">Could not load details: {error}</p> :
+  return loading && !details ? (
+    <p>Loading product details...</p>
+  ) : error && !details ? (
+    <p className="form-error">Could not load details: {error}</p>
+  ) : (
     <div className="details">
       <div className="card-img details-img">
         <img src={details.image} alt={details.title} />
@@ -38,7 +41,9 @@ function ProductDetails({ product }) {
           </p>
         )}
         {loading && <p className="muted">Loading details...</p>}
-        {error && <p className="form-error">Could not refresh details: {error}</p>}
+        {error && (
+          <p className="form-error">Could not refresh details: {error}</p>
+        )}
       </div>
     </div>
   );

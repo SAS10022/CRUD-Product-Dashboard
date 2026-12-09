@@ -1,5 +1,12 @@
-function CategorySelect({ name, label, value, onChange, emptyValue, emptyLabel, categories = [] }) {
-
+function CategorySelect({
+  name,
+  label,
+  value,
+  onChange,
+  emptyValue,
+  emptyLabel,
+  categories = [],
+}) {
   return (
     <select name={name} aria-label={label} value={value} onChange={onChange}>
       <option value={emptyValue}>{emptyLabel}</option>

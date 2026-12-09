@@ -22,7 +22,9 @@ export const productsApi = {
   list: () => request("/products"),
   get: (id) => request(`/products/${id}`),
   categories: () => request("/products/categories"),
-  create: (data) => request("/products", { method: "POST", body: JSON.stringify(data) }),
-  update: (id, data) => request(`/products/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  create: (data) =>
+    request("/products", { method: "POST", body: JSON.stringify(data) }),
+  update: (id, data) =>
+    request(`/products/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   remove: (id) => request(`/products/${id}`, { method: "DELETE" }),
 };
