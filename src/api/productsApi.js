@@ -1,4 +1,5 @@
 
+
 const BASE_URL = "https://fakestoreapi.com";
 
 async function request(path, options = {}) {
@@ -8,7 +9,13 @@ async function request(path, options = {}) {
     throw new Error("Something went wrong!");
   }
 
-  return response.json();
+  const responseText = await response.text();
+
+  if (!responseText) {
+    return null;
+  }
+
+  return JSON.parse(responseText);
 }
 
 export const productsApi = {
