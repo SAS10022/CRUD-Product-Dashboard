@@ -1,59 +1,42 @@
 
+import axios from "axios";
 
-const BASE_URL = "https://fakestoreapi.com";
+const api = axios.create({
+  baseURL: "https://fakestoreapi.com",
+});
 
-async function request(path, options = {}) {
-  const response = await fetch(`${BASE_URL}${path}`, options);
 
-  if (!response.ok) {
-    throw new Error("Something went wrong!");
-  }
-
-  const responseText = await response.text();
-
-  if (!responseText) {
-    return null;
-  }
-
-  return JSON.parse(responseText);
+export async function getProducts() {
+  const response = await api.get("/products");
+  return response.data;
 }
 
-export const productsApi = {
-  async list() {
-    return await request("/products");
-  },
 
-  async get(id) {
-    return await request(`/products/${id}`);
-  },
+export async function getProduct(id) {
+  const response = await api.get(`/products/${id}`);
+  return response.data;
+}
 
-  async categories() {
-    return await request("/products/categories");
-  },
 
-  async create(product) {
-    return await request("/products", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(product),
-    });
-  },
+export async function getCategories() {
+  const response = await api.get("/products/categories");
+  return response.data;
+}
 
-  async update(id, product) {
-    return await request(`/products/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(product),
-    });
-  },
 
-  async remove(id) {
-    return await request(`/products/${id}`, {
-      method: "DELETE",
-    });
-  },
-};
+export async function createProduct(product) {
+  const response = await api.post("/products", product);
+  return response.data;
+}
+
+
+export async function updateProduct(id, product) {
+  const response = await api.put(`/products/${id}`, product);
+  return response.data;
+}
+
+
+export async function deleteProduct(id) {
+  const response = await api.delete(`/products/${id}`);
+  return response.data;
+}
