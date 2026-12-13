@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { productsApi } from "../../api/productsApi";
+import {
+  getProducts,
+  getCategories,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from "../../api/productsApi";
 import CategorySelect from "../reusable/CategorySelect";
 import AddProductButton from "../AddProductButton";
 import ProductList from "./ProductList";
@@ -18,7 +24,7 @@ function ProductsPage() {
     setErrorMessage("");
 
     try {
-      const productList = await productsApi.list();
+      const productList = await getProducts();
       setProducts(productList);
     } catch (error) {
       setErrorMessage(error.message);
@@ -32,7 +38,7 @@ function ProductsPage() {
 
     async function loadCategories() {
       try {
-        const categoryList = await productsApi.categories();
+        const categoryList = await getCategories();
         setCategories(categoryList || []);
       } catch (error) {
         console.error("Could not load categories:", error);
@@ -44,32 +50,39 @@ function ProductsPage() {
   }, []);
 
   async function addProduct(product) {
-    const savedProduct = await productsApi.create(product);
+    const savedProduct = await createProduct(product);
 
     const newProduct = {
       ...product,
       ...(savedProduct || {}),
       id: savedProduct?.id || Date.now(),
     };
-    setProducts((currentProducts) => [newProduct, ...currentProducts]);
+
+    setProducts((currentProducts) => [
+      newProduct,
+      ...currentProducts,
+    ]);
   }
 
   async function editProduct(id, changes) {
-    const updatedProduct = await productsApi.update(id, changes);
+    const updatedProduct = await updateProduct(id, changes);
 
     setProducts((currentProducts) =>
       currentProducts.map((product) =>
         String(product.id) === String(id)
           ? { ...product, ...changes, ...(updatedProduct || {}) }
-          : product,
-      ),
+          : product
+      )
     );
   }
 
-  async function deleteProduct(id) {
-    await productsApi.remove(id);
+  async function handleDeleteProduct(id) {
+    await deleteProduct(id);
+
     setProducts((currentProducts) =>
-      currentProducts.filter((product) => String(product.id) !== String(id)),
+      currentProducts.filter(
+        (product) => String(product.id) !== String(id)
+      )
     );
   }
 
@@ -77,7 +90,10 @@ function ProductsPage() {
     const titleMatches = product.title
       .toLowerCase()
       .includes(searchText.toLowerCase().trim());
-    const categoryMatches = category === "all" || product.category === category;
+
+    const categoryMatches =
+      category === "all" || product.category === category;
+
     return titleMatches && categoryMatches;
   });
 
@@ -94,6 +110,7 @@ function ProductsPage() {
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
         />
+
         <CategorySelect
           label="Filter by category"
           categories={categories}
@@ -102,7 +119,11 @@ function ProductsPage() {
           emptyValue="all"
           emptyLabel="All categories"
         />
-        <AddProductButton onCreate={addProduct} categories={categories} />
+
+        <AddProductButton
+          onCreate={addProduct}
+          categories={categories}
+        />
       </div>
 
       <ProductList
@@ -117,7 +138,7 @@ function ProductsPage() {
             product={product}
             categories={categories}
             onUpdate={editProduct}
-            onDelete={deleteProduct}
+            onDelete={handleDeleteProduct}
           />
         ))}
       </ProductList>
